@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐾 Puee & Panda · truth or dare · blue cat</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #c5e0f7 0%, #9ac2e0 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Quicksand', system-ui, sans-serif;
+      padding: 20px;
+      margin: 0;
+      position: relative;
+    }
+
+    /* floating cat jingles (blue edition) */
+    .cat-jingle {
+      position: fixed;
+      font-size: 2.6rem;
+      opacity: 0.20;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatJingle 14s infinite alternate ease-in-out;
+      color: #1f4b7a;
+    }
+    .cat-jingle:nth-child(1) { top: 6%; left: 2%; animation-duration: 13s; }
+    .cat-jingle:nth-child(2) { bottom: 9%; right: 3%; animation-duration: 17s; }
+    .cat-jingle:nth-child(3) { top: 22%; right: 4%; animation-duration: 12s; }
+    .cat-jingle:nth-child(4) { bottom: 28%; left: 4%; animation-duration: 19s; }
+    .cat-jingle:nth-child(5) { top: 50%; left: 1%; animation-duration: 15s; }
+    .cat-jingle:nth-child(6) { bottom: 50%; right: 1%; animation-duration: 16s; }
+    .cat-jingle:nth-child(7) { top: 75%; left: 6%; animation-duration: 14s; }
+    .cat-jingle:nth-child(8) { bottom: 10%; left: 10%; animation-duration: 18s; }
+
+    @keyframes floatJingle {
+      0% { transform: translateY(0px) rotate(0deg) scale(1); }
+      100% { transform: translateY(-28px) rotate(6deg) scale(1.1); }
+    }
+
+    .game-card {
+      max-width: 800px;
+      width: 100%;
+      background: rgba(235, 246, 255, 0.75);
+      backdrop-filter: blur(6px);
+      border-radius: 70px 70px 50px 50px;
+      padding: 28px 28px 40px;
+      box-shadow: 0 18px 40px rgba(30, 80, 130, 0.3), 0 8px 20px rgba(20, 60, 110, 0.2);
+      border: 3px solid #8cb8e0;
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    h1 {
+      font-size: 2.9rem;
+      font-weight: 700;
+      color: #1a3a5c;
+      text-shadow: 3px 3px 0 #b8d6f0, 0 0 14px #7fb0da;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    h1 i {
+      font-size: 2.8rem;
+      color: #2a6b9e;
+    }
+
+    .sub-glow {
+      font-size: 1.3rem;
+      background: #d2e8fc;
+      display: inline-block;
+      padding: 8px 30px;
+      border-radius: 80px;
+      color: #12406b;
+      box-shadow: inset 0 -3px 0 #8bb3d6;
+      margin-bottom: 22px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .sub-glow i {
+      margin: 0 8px;
+      color: #1e6ea3;
+    }
+
+    .truth-dare-panel {
+      background: #dcecfe;
+      border-radius: 100px 100px 40px 40px;
+      padding: 22px 20px 26px;
+      margin: 12px 0 24px;
+      border: 3px solid #85b4db;
+      box-shadow: inset 0 0 0 3px #eef6ff, 0 8px 0 #5c8bb3;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .challenge-text {
+      font-size: 1.7rem;
+      font-weight: 650;
+      color: #113753;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .challenge-text i {
+      margin: 0 10px;
+      color: #2a72a5;
+    }
+    .challenge-sub {
+      font-size: 1.1rem;
+      color: #1a5780;
+      margin-top: 10px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 20px 0 16px;
+    }
+
+    .btn {
+      background: #d2e5fc;
+      border: none;
+      border-radius: 80px;
+      padding: 14px 32px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #103a5e;
+      border-bottom: 6px solid #5f8db6;
+      transition: 0.1s ease;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(20, 60, 110, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 1px;
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+    .btn i {
+      font-size: 1.7rem;
+      color: #1a6a9e;
+    }
+    .btn:hover {
+      background: #e4f0ff;
+      border-bottom-width: 4px;
+      transform: scale(0.97);
+    }
+    .btn:active {
+      transform: translateY(5px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-truth {
+      background: #b7d6f5;
+      border-bottom-color: #3f78a5;
+    }
+    .btn-dare {
+      background: #b7d6f5;
+      border-bottom-color: #3f78a5;
+    }
+    .btn-reset {
+      background: #c1dbf7;
+      border-bottom-color: #4f7ea8;
+      font-size: 1.2rem;
+      padding: 12px 28px;
+    }
+
+    .romantic-badge {
+      margin: 16px 0 10px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #123f60;
+    }
+    .romantic-badge i {
+      color: #2b78b0;
+      animation: heartbeat 1.8s infinite;
+    }
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      20% { transform: scale(1.25); }
+      40% { transform: scale(1); }
+      60% { transform: scale(1.15); }
+      80% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1a446a;
+      background: #cde2f9;
+      padding: 12px 22px;
+      border-radius: 100px;
+      border: 2px dashed #6fa5cf;
+    }
+    .footer-note i {
+      margin: 0 6px;
+      color: #2573aa;
+    }
+
+    .counter-badge {
+      font-size: 1.2rem;
+      background: #b3d1ef;
+      padding: 6px 18px;
+      border-radius: 40px;
+      color: #083152;
+      display: inline-block;
+    }
+    .counter-badge i {
+      margin-right: 8px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      .challenge-text { font-size: 1.3rem; }
+      .btn { font-size: 1.2rem; padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- floating cat jingles (blue) -->
+  <div class="cat-jingle"><i class="fas fa-cat"></i> 🎵</div>
+  <div class="cat-jingle"><i class="fas fa-music"></i> 🐱</div>
+  <div class="cat-jingle"><i class="fas fa-paw"></i> ♪</div>
+  <div class="cat-jingle"><i class="fas fa-cat"></i> 🐾</div>
+  <div class="cat-jingle"><i class="fas fa-music"></i> 😺</div>
+  <div class="cat-jingle"><i class="fas fa-paw"></i> 🎶</div>
+  <div class="cat-jingle"><i class="fas fa-cat"></i> 💙</div>
+  <div class="cat-jingle"><i class="fas fa-feather"></i> 🐈</div>
+
+  <div class="game-card">
+    <h1>
+      <i class="fas fa-cat"></i>
+      <span>Puee</span> 
+      <span style="color:#1f6192;">&</span> 
+      <span>Panda</span>
+      <i class="fas fa-cat"></i>
+    </h1>
+    <div class="sub-glow">
+      <i class="fas fa-star"></i> 
+      <span>truth · dare · blue cat</span> 
+      <i class="fas fa-star"></i>
+    </div>
+
+    <!-- challenge display -->
+    <div class="truth-dare-panel" id="challengePanel">
+      <div class="challenge-text" id="challengeText">
+        <i class="fas fa-question-circle"></i> 
+        <span>press truth or dare, Puee!</span>
+      </div>
+      <div class="challenge-sub" id="challengeSub">
+        <i class="fas fa-heart" style="color:#287bb5;"></i> 
+        for KOSHAL (KK) & panda 
+        <i class="fas fa-heart" style="color:#287bb5;"></i>
+      </div>
+    </div>
+
+    <!-- action buttons -->
+    <div class="action-buttons">
+      <button class="btn btn-truth" id="truthBtn"><i class="fas fa-check-circle"></i> truth</button>
+      <button class="btn btn-dare" id="dareBtn"><i class="fas fa-bolt"></i> dare</button>
+    </div>
+
+    <!-- extra reset & counter -->
+    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 8px 0 4px;">
+      <span class="counter-badge"><i class="fas fa-clipboard-list"></i> <span id="turnCounter">0</span> turns</span>
+      <button class="btn btn-reset" id="resetGameBtn"><i class="fas fa-undo-alt"></i> reset game</button>
+    </div>
+
+    <!-- romantic badges with names -->
+    <div class="romantic-badge">
+      <span><i class="fas fa-paw"></i> Payal · Puee</span>
+      <span><i class="fas fa-cat"></i> Panda · KK</span>
+      <span><i class="fas fa-feather"></i> KOSHAL</span>
+    </div>
+
+    <div class="footer-note">
+      <span><i class="fas fa-cat"></i> panda & kk <i class="fas fa-cat"></i></span>
+      <span><i class="fas fa-heart" style="color:#267bb5;"></i> blue cat truth or dare <i class="fas fa-heart" style="color:#267bb5;"></i></span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- truth & dare pools (blue cat themed + flirty) -----
+      const truthPool = [
+        "What is the most embarrassing thing you've done in front of me, Puee? 😹",
+        "If you could trade lives with any cat for a day, who would it be? 🐱",
+        "What's the silliest nickname you've ever called me (KK)?",
+        "Tell me one secret you've never told anyone else. 🤫",
+        "What's the first thing you noticed about me (panda)?",
+        "If you could kiss me anywhere right now, where would it be? 😘",
+        "What's the most romantic dream you've had about us?",
+        "Do you think we'd survive a zombie apocalypse together? 🧟‍♂️",
+        "What's your favorite memory with me (KOSHAL)?",
+        "If I were a cat, what breed would I be?",
+        "What's one thing you love about me that I don't know?",
+        "Would you rather have a cat's whiskers or a cat's tail for a day?",
+        "What's the most spontaneous thing you've ever done for love?",
+        "If you could give me a gift right now, what would it be? 🎁",
+        "What's your favorite thing about our relationship?",
+      ];
+
+      const darePool = [
+        "Send me a voice note saying 'I love you, panda' in your cutest voice. 🎤",
+        "Do your best cat impression for 10 seconds! 😺",
+        "Send a selfie with a pouty face right now. 📸",
+        "Write a short poem about me (KOSHAL) and read it aloud. 📝",
+        "Do 5 pushups while saying 'Puee is the best' each time. 💪",
+        "Call me 'KK' in a very dramatic way. 🎭",
+        "Tell me one thing you'd change about me (but in a sweet way).",
+        "Send a screenshot of your most recent search history (no cheating!).",
+        "Sing a lullaby for me using 'meow' instead of words. 🎵",
+        "Describe our first kiss in 3 words. 💋",
+        "Give me a virtual hug and send a heart emoji for every year we've been together.",
+        "Tell me something you're afraid to admit. 😰",
+        "I dare you to say 'I am Puee, and I am adorable' with a straight face.",
+        "Send me a photo of something blue (for our blue cat theme).",
+        "Do a silly dance and send a video (or describe it!). 🕺",
+      ];
+
+      // shuffled copies (we'll pop from them)
+      let truthStack = [];
+      let dareStack = [];
+      let turnCount = 0;
+      let totalUsed = 0; // track used to reset when both empty
+
+      // DOM refs
+      const challengeText = document.getElementById('challengeText');
+      const challengeSub = document.getElementById('challengeSub');
+      const turnCounter = document.getElementById('turnCounter');
+      const truthBtn = document.getElementById('truthBtn');
+      const dareBtn = document.getElementById('dareBtn');
+      const resetBtn = document.getElementById('resetGameBtn');
+
+      // helper: shuffle array (Fisher–Yates)
+      function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      // reset / refill stacks
+      function refillStacks() {
+        // deep copy & shuffle
+        truthStack = shuffleArray([...truthPool]);
+        dareStack = shuffleArray([...darePool]);
+        // if both empty somehow, reset again
+        if (truthStack.length === 0 && dareStack.length === 0) {
+          // fallback: reinitialize from pools
+          truthStack = shuffleArray([...truthPool]);
+          dareStack = shuffleArray([...darePool]);
+        }
+        totalUsed = 0;
+        turnCount = 0;
+        turnCounter.textContent = '0';
+      }
+
+      // display a challenge (truth or dare)
+      function showChallenge(type) {
+        // if both stacks empty, refill
+        if (truthStack.length === 0 && dareStack.length === 0) {
+          refillStacks();
+        }
+
+        let challenge = '';
+        let label = '';
+
+        if (type === 'truth') {
+          if (truthStack.length === 0) {
+            // if no truth left, borrow from dare? but better to refill?
+            // we'll just refill all
+            refillStacks();
+          }
+          if (truthStack.length > 0) {
+            challenge = truthStack.pop();
+            label = '💙 truth';
+          } else {
+            // fallback: if still empty (should not happen)
+            challenge = 'Tell me something sweet, Puee! 💕';
+            label = '💙 truth';
+          }
+        } else { // dare
+          if (dareStack.length === 0) {
+            refillStacks();
+          }
+          if (dareStack.length > 0) {
+            challenge = dareStack.pop();
+            label = '💥 dare';
+          } else {
+            challenge = 'I dare you to give me a virtual kiss! 😘';
+            label = '💥 dare';
+          }
+        }
+
+        // update UI
+        challengeText.innerHTML = `
+          <i class="fas ${type === 'truth' ? 'fa-check-circle' : 'fa-bolt'}" style="color:#2a7bb5;"></i> 
+          <span>${challenge}</span>
+        `;
+
+        // flirty sub message with names
+        const flirtyMessages = [
+          'for panda & KK · KOSHAL loves Puee 💙',
+          'Puee & Panda · forever 💕',
+          'Payal · you are my sunshine ☀️',
+          'from KOSHAL (KK) to his Puee 🐱',
+          'blue cat magic · panda & puee',
+        ];
+        const randomFlirt = flirtyMessages[Math.floor(Math.random() * flirtyMessages.length)];
+        challengeSub.innerHTML = `
+          <i class="fas fa-heart" style="color:#2b78b0;"></i> 
+          ${randomFlirt} 
+          <i class="fas fa-heart" style="color:#2b78b0;"></i>
+        `;
+
+        // increment turn
+        turnCount++;
+        turnCounter.textContent = turnCount;
+
+        // panel pop effect
+        const panel = document.getElementById('challengePanel');
+        panel.style.transform = 'scale(1.02)';
+        setTimeout(() => { panel.style.transform = 'scale(1)'; }, 120);
+
+        // if both stacks empty after this, auto-refill for next round
+        if (truthStack.length === 0 && dareStack.length === 0) {
+          // but we want to keep the last message visible, we refill silently
+          // we call refill but don't change display
+          refillStacks();
+        }
+      }
+
+      // reset game (clear stacks, reset count, show default)
+      function resetGame() {
+        refillStacks();
+        turnCount = 0;
+        turnCounter.textContent = '0';
+        challengeText.innerHTML = `
+          <i class="fas fa-question-circle"></i> 
+          <span>press truth or dare, Puee!</span>
+        `;
+        challengeSub.innerHTML = `
+          <i class="fas fa-heart" style="color:#287bb5;"></i> 
+          for KOSHAL (KK) & panda 
+          <i class="fas fa-heart" style="color:#287bb5;"></i>
+        `;
+        document.getElementById('challengePanel').style.transform = 'scale(1)';
+      }
+
+      // event listeners
+      truthBtn.addEventListener('click', function() {
+        showChallenge('truth');
+      });
+
+      dareBtn.addEventListener('click', function() {
+        showChallenge('dare');
+      });
+
+      resetBtn.addEventListener('click', resetGame);
+
+      // init: refill and set default message
+      refillStacks();
+      resetGame(); // sets default display
+
+      // extra: special animation on romantic badge? no need.
+
+      console.log('🐱 Puee & Panda · blue cat truth or dare · KOSHAL 💙');
+    })();
+  </script>
+</body>
+</html>
